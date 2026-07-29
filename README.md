@@ -1,4 +1,4 @@
-# 🛡️ Threat Intelligence & Attacker Profiling System
+# Threat Intelligence & Attacker Profiling System
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![ELK Stack](https://img.shields.io/badge/ELK-8.13.0-005571?style=flat-square&logo=elastic&logoColor=white)
@@ -12,7 +12,7 @@
 
 ---
 
-## 📌 The Problem This Solves
+##  The Problem This Solves
 
 Most security teams detect threats reactively — after damage is done. Traditional perimeter defences log connection attempts but provide no intelligence about the attacker: who they are, where they come from, what tools they use, or what they intend to do.
 
@@ -115,19 +115,19 @@ open http://localhost:5601
 
 ##  Key Features
 
-** Live Honeypot Deception**
+Live Honeypot Deception:
 Deploys Cowrie SSH honeypot on Google Cloud that mimics a real Ubuntu server. Real attackers find it within hours via automated internet scanners. Every credential attempt, command, session fingerprint, and payload is captured in structured JSON.
 
-** Automated Threat Intelligence Enrichment**
+Automated Threat Intelligence Enrichment:
 Every unique attacker IP is automatically cross-referenced against AbuseIPDB (abuse confidence score, country, ISP, usage type) with results cached per pipeline run to stay within API rate limits.
 
-** MITRE ATT&CK Mapping**
+MITRE ATT&CK Mapping:
 Each Cowrie event type is automatically mapped to the corresponding MITRE ATT&CK tactic and technique — T1110 (Brute Force), T1078 (Valid Accounts), T1059 (Command Execution), T1046 (Network Service Discovery) — making the data immediately usable for threat hunting and detection rule development.
 
-** Real-Time SIEM Dashboard**
+Real-Time SIEM Dashboard:
 Full Kibana integration with a `cowrie-enriched` data view. 53 indexed fields including `threat_intel.country_code`, `threat_intel.isp`, `mitre.tactic`, `severity`, and `src_ip` — searchable, filterable, and visualisable in real time.
 
-** Automated PDF Threat Reports**
+Automated PDF Threat Reports:
 `report_generator.py` queries Elasticsearch and produces a professional PDF intelligence report covering: executive summary, top attacker IPs, countries of origin, top usernames attempted, and commands executed — formatted for a security team audience.
 
 ---
@@ -352,7 +352,7 @@ Within **hours** of deployment, the honeypot attracted real automated scanners a
 ### Challenges Solved
 
 **Permission isolation between honeypot and pipeline**
-Cowrie runs as a dedicated `cowrie` system user for security isolation, which initially prevented the pipeline from reading its logs. Solved with a scheduled cron job that copies logs to a world-readable path every 60 seconds — maintaining security isolation while enabling data access.
+Cowrie runs as a dedicated `cowrie` system user for security isolation, which initially prevented the pipeline from reading its logs. Solved with a scheduled cron job that copies logs to a world-readable path every 60 seconds, maintaining security isolation while enabling data access.
 
 **Elasticsearch client version mismatch**
 The default `elasticsearch` pip package installed version 9.x, incompatible with the Elasticsearch 8.13 server. Pinned to `elasticsearch==8.13.0` to resolve the API header version conflict.
