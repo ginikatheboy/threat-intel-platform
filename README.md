@@ -8,15 +8,15 @@
 ![License](https://img.shields.io/badge/License-MIT-1D9E75?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Live%20in%20Production-brightgreen?style=flat-square)
 
-> **A production-grade threat intelligence platform that deploys live SSH honeypots, enriches real attacker data with global threat feeds, maps behaviour to MITRE ATT&CK, and auto-generates PDF intelligence reports — fully automated.**
+> **A production-grade threat intelligence platform that deploys live SSH honeypots, enriches real attacker data with global threat feeds, maps behaviour to MITRE ATT&CK, and auto-generates PDF intelligence reports, fully automated.**
 
 ---
 
 ##  The Problem This Solves
 
-Most security teams detect threats reactively — after damage is done. Traditional perimeter defences log connection attempts but provide no intelligence about the attacker: who they are, where they come from, what tools they use, or what they intend to do.
+Most security teams detect threats reactively, after damage is done. Traditional perimeter defences log connection attempts but provide no intelligence about the attacker: who they are, where they come from, what tools they use, or what they intend to do.
 
-This platform takes a proactive approach. By deploying deception infrastructure (honeypots) that mimics real SSH servers, it attracts real attackers, captures their behaviour in granular detail, enriches each event with global threat intelligence, and surfaces actionable findings through a SIEM dashboard and automated reports — all without any manual intervention.
+This platform takes a proactive approach. By deploying deception infrastructure (honeypots) that mimics real SSH servers, it attracts real attackers, captures their behaviour in granular detail, enriches each event with global threat intelligence, and surfaces actionable findings through a SIEM dashboard and automated reports, all without any manual intervention.
 
 **Built to demonstrate real-world security engineering skills: detection engineering, threat intelligence, SIEM integration, and security automation.**
 
@@ -125,10 +125,10 @@ MITRE ATT&CK Mapping:
 Each Cowrie event type is automatically mapped to the corresponding MITRE ATT&CK tactic and technique — T1110 (Brute Force), T1078 (Valid Accounts), T1059 (Command Execution), T1046 (Network Service Discovery) — making the data immediately usable for threat hunting and detection rule development.
 
 Real-Time SIEM Dashboard:
-Full Kibana integration with a `cowrie-enriched` data view. 53 indexed fields including `threat_intel.country_code`, `threat_intel.isp`, `mitre.tactic`, `severity`, and `src_ip` — searchable, filterable, and visualisable in real time.
+Full Kibana integration with a `cowrie-enriched` data view. 53 indexed fields including `threat_intel.country_code`, `threat_intel.isp`, `mitre.tactic`, `severity`, and `src_ip`, searchable, filterable, and visualisable in real time.
 
 Automated PDF Threat Reports:
-`report_generator.py` queries Elasticsearch and produces a professional PDF intelligence report covering: executive summary, top attacker IPs, countries of origin, top usernames attempted, and commands executed — formatted for a security team audience.
+`report_generator.py` queries Elasticsearch and produces a professional PDF intelligence report covering: executive summary, top attacker IPs, countries of origin, top usernames attempted, and commands executed, formatted for a security team audience.
 
 ---
 
@@ -328,7 +328,7 @@ python3 report_generator.py
 - The honeypot runs on a dedicated non-root `cowrie` user with no shell access
 - Firewall rules on the VM restrict management SSH to port 2222 only
 - All log access is read-only via a scheduled cron job
-- The ELK Stack runs locally with security disabled — do not expose port 9200 or 5601 to the public internet
+- The ELK Stack runs locally with security disabled, do not expose port 9200 or 5601 to the public internet
 
 ---
 
@@ -343,7 +343,7 @@ Within **hours** of deployment, the honeypot attracted real automated scanners a
 | 45.79.149.50 | 🇺🇸 United States | Linode LLC | Credential Brute Force |
 | 45.33.14.5 | 🇺🇸 United States | Linode LLC | Credential Brute Force |
 
-> Attackers operating from major cloud providers (Alibaba Cloud, Linode) to obscure attribution — a well-documented real-world TTPs pattern consistent with MITRE T1583.003 (Acquire Infrastructure: Virtual Private Server).
+> Attackers operating from major cloud providers (Alibaba Cloud, Linode) to obscure attribution a well-documented real-world TTPs pattern consistent with MITRE T1583.003 (Acquire Infrastructure: Virtual Private Server).
 
 ---
 
